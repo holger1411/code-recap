@@ -1,0 +1,16 @@
+# Recap output must never be committed: it contains project names and prompts.
+stats.json
+copy.json
+recap*.html
+recap*.mp4
+recap*.png
+claude-recap/
+out/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db

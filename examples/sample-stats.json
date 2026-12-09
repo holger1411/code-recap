@@ -1,0 +1,1146 @@
+{
+ "meta": {
+  "schema": 1,
+  "generated_at": "2026-12-09 11:10",
+  "period": {
+   "days": 30,
+   "start": "2026-11-10",
+   "end": "2026-12-09",
+   "label": "Nov 10 – Dec 9, 2026",
+   "year": 2026
+  },
+  "prompt_text_included": true,
+  "files_read": 237,
+  "coverage": {
+   "retention_days": 30,
+   "complete": true,
+   "missing_days": [],
+   "checked": true,
+   "history_prompts": 576,
+   "transcript_prompts": 576
+  }
+ },
+ "totals": {
+  "sessions": 56,
+  "sessions_human": 56,
+  "sessions_headless": 0,
+  "prompts": 576,
+  "assistant_messages": 9651,
+  "tool_calls": 9394,
+  "tokens": 1534388011,
+  "active_hours": 53.7,
+  "agent_hours": 65.5,
+  "active_days": 27,
+  "projects": 6,
+  "longest_streak_days": 14
+ },
+ "tokens": {
+  "total": 1534388011,
+  "input": 150861,
+  "output": 10601892,
+  "cache_read": 1436317814,
+  "cache_write": 87317444,
+  "fresh": 98070197,
+  "cache_read_share": 0.9361,
+  "per_active_day": 56829186,
+  "per_prompt": 2663868,
+  "words_written": 7951419,
+  "novels_written": 88,
+  "wikipedias": 0.2,
+  "claude_reply_chars": 28519,
+  "web_requests": 0
+ },
+ "models": {
+  "count": 3,
+  "list": [
+   {
+    "id": "claude-opus-5-5",
+    "label": "Opus 5.5",
+    "tokens": 754297526,
+    "output": 5504971,
+    "messages": 4047,
+    "share": 0.4916,
+    "message_share": 0.4193
+   },
+   {
+    "id": "claude-sonnet-5-5",
+    "label": "Sonnet 5.5",
+    "tokens": 655604701,
+    "output": 4187299,
+    "messages": 4939,
+    "share": 0.4273,
+    "message_share": 0.5118
+   },
+   {
+    "id": "claude-haiku-5-5",
+    "label": "Haiku 5.5",
+    "tokens": 124485784,
+    "output": 909622,
+    "messages": 665,
+    "share": 0.0811,
+    "message_share": 0.0689
+   }
+  ],
+  "top": "Opus 5.5"
+ },
+ "activity": {
+  "days": [
+   {
+    "date": "2026-11-10",
+    "label": "Nov 10",
+    "weekday": 1,
+    "prompts": 6,
+    "tokens": 15388655,
+    "sessions": 1,
+    "active_minutes": 37
+   },
+   {
+    "date": "2026-11-11",
+    "label": "Nov 11",
+    "weekday": 2,
+    "prompts": 17,
+    "tokens": 42444166,
+    "sessions": 2,
+    "active_minutes": 107
+   },
+   {
+    "date": "2026-11-12",
+    "label": "Nov 12",
+    "weekday": 3,
+    "prompts": 25,
+    "tokens": 59959663,
+    "sessions": 3,
+    "active_minutes": 132
+   },
+   {
+    "date": "2026-11-13",
+    "label": "Nov 13",
+    "weekday": 4,
+    "prompts": 26,
+    "tokens": 68935566,
+    "sessions": 3,
+    "active_minutes": 134
+   },
+   {
+    "date": "2026-11-14",
+    "label": "Nov 14",
+    "weekday": 5,
+    "prompts": 42,
+    "tokens": 115064049,
+    "sessions": 4,
+    "active_minutes": 211
+   },
+   {
+    "date": "2026-11-15",
+    "label": "Nov 15",
+    "weekday": 6,
+    "prompts": 4,
+    "tokens": 5020572,
+    "sessions": 1,
+    "active_minutes": 16
+   },
+   {
+    "date": "2026-11-16",
+    "label": "Nov 16",
+    "weekday": 0,
+    "prompts": 18,
+    "tokens": 39269429,
+    "sessions": 2,
+    "active_minutes": 98
+   },
+   {
+    "date": "2026-11-17",
+    "label": "Nov 17",
+    "weekday": 1,
+    "prompts": 21,
+    "tokens": 65868709,
+    "sessions": 3,
+    "active_minutes": 134
+   },
+   {
+    "date": "2026-11-18",
+    "label": "Nov 18",
+    "weekday": 2,
+    "prompts": 31,
+    "tokens": 86851059,
+    "sessions": 4,
+    "active_minutes": 168
+   },
+   {
+    "date": "2026-11-19",
+    "label": "Nov 19",
+    "weekday": 3,
+    "prompts": 33,
+    "tokens": 69968211,
+    "sessions": 3,
+    "active_minutes": 193
+   },
+   {
+    "date": "2026-11-20",
+    "label": "Nov 20",
+    "weekday": 4,
+    "prompts": 24,
+    "tokens": 68641544,
+    "sessions": 4,
+    "active_minutes": 152
+   },
+   {
+    "date": "2026-11-21",
+    "label": "Nov 21",
+    "weekday": 5,
+    "prompts": 10,
+    "tokens": 25536021,
+    "sessions": 1,
+    "active_minutes": 53
+   },
+   {
+    "date": "2026-11-22",
+    "label": "Nov 22",
+    "weekday": 6,
+    "prompts": 24,
+    "tokens": 77380366,
+    "sessions": 3,
+    "active_minutes": 126
+   },
+   {
+    "date": "2026-11-23",
+    "label": "Nov 23",
+    "weekday": 0,
+    "prompts": 11,
+    "tokens": 27117637,
+    "sessions": 3,
+    "active_minutes": 64
+   },
+   {
+    "date": "2026-11-24",
+    "label": "Nov 24",
+    "weekday": 1,
+    "prompts": 0,
+    "tokens": 0,
+    "sessions": 0,
+    "active_minutes": 0
+   },
+   {
+    "date": "2026-11-25",
+    "label": "Nov 25",
+    "weekday": 2,
+    "prompts": 9,
+    "tokens": 25304133,
+    "sessions": 2,
+    "active_minutes": 48
+   },
+   {
+    "date": "2026-11-26",
+    "label": "Nov 26",
+    "weekday": 3,
+    "prompts": 8,
+    "tokens": 24529647,
+    "sessions": 2,
+    "active_minutes": 41
+   },
+   {
+    "date": "2026-11-27",
+    "label": "Nov 27",
+    "weekday": 4,
+    "prompts": 39,
+    "tokens": 106304812,
+    "sessions": 4,
+    "active_minutes": 217
+   },
+   {
+    "date": "2026-11-28",
+    "label": "Nov 28",
+    "weekday": 5,
+    "prompts": 34,
+    "tokens": 93772254,
+    "sessions": 3,
+    "active_minutes": 188
+   },
+   {
+    "date": "2026-11-29",
+    "label": "Nov 29",
+    "weekday": 6,
+    "prompts": 10,
+    "tokens": 24521385,
+    "sessions": 1,
+    "active_minutes": 50
+   },
+   {
+    "date": "2026-11-30",
+    "label": "Nov 30",
+    "weekday": 0,
+    "prompts": 12,
+    "tokens": 31956086,
+    "sessions": 2,
+    "active_minutes": 69
+   },
+   {
+    "date": "2026-12-01",
+    "label": "Dec 1",
+    "weekday": 1,
+    "prompts": 16,
+    "tokens": 47055942,
+    "sessions": 2,
+    "active_minutes": 108
+   },
+   {
+    "date": "2026-12-02",
+    "label": "Dec 2",
+    "weekday": 2,
+    "prompts": 30,
+    "tokens": 78106263,
+    "sessions": 2,
+    "active_minutes": 190
+   },
+   {
+    "date": "2026-12-03",
+    "label": "Dec 3",
+    "weekday": 3,
+    "prompts": 30,
+    "tokens": 83118243,
+    "sessions": 4,
+    "active_minutes": 193
+   },
+   {
+    "date": "2026-12-04",
+    "label": "Dec 4",
+    "weekday": 4,
+    "prompts": 19,
+    "tokens": 61855100,
+    "sessions": 2,
+    "active_minutes": 123
+   },
+   {
+    "date": "2026-12-05",
+    "label": "Dec 5",
+    "weekday": 5,
+    "prompts": 35,
+    "tokens": 74949453,
+    "sessions": 2,
+    "active_minutes": 145
+   },
+   {
+    "date": "2026-12-06",
+    "label": "Dec 6",
+    "weekday": 6,
+    "prompts": 0,
+    "tokens": 0,
+    "sessions": 0,
+    "active_minutes": 0
+   },
+   {
+    "date": "2026-12-07",
+    "label": "Dec 7",
+    "weekday": 0,
+    "prompts": 0,
+    "tokens": 0,
+    "sessions": 0,
+    "active_minutes": 0
+   },
+   {
+    "date": "2026-12-08",
+    "label": "Dec 8",
+    "weekday": 1,
+    "prompts": 18,
+    "tokens": 34947495,
+    "sessions": 2,
+    "active_minutes": 102
+   },
+   {
+    "date": "2026-12-09",
+    "label": "Dec 9",
+    "weekday": 2,
+    "prompts": 24,
+    "tokens": 80521551,
+    "sessions": 3,
+    "active_minutes": 121
+   }
+  ],
+  "by_hour": [
+   50,
+   14,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   8,
+   11,
+   0,
+   0,
+   32,
+   69,
+   54,
+   32,
+   22,
+   11,
+   1,
+   37,
+   82,
+   69,
+   84
+  ],
+  "by_weekday": [
+   41,
+   61,
+   111,
+   96,
+   108,
+   121,
+   38
+  ],
+  "matrix": [
+   [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    3,
+    4,
+    0,
+    0,
+    0,
+    3,
+    5,
+    10,
+    8
+   ],
+   [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    8,
+    4,
+    0,
+    0,
+    0,
+    0,
+    8,
+    14,
+    9,
+    11
+   ],
+   [
+    9,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    11,
+    0,
+    0,
+    13,
+    15,
+    5,
+    5,
+    11,
+    7,
+    1,
+    0,
+    0,
+    11,
+    15
+   ],
+   [
+    12,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11,
+    3,
+    0,
+    6,
+    8,
+    4,
+    0,
+    5,
+    17,
+    5,
+    20
+   ],
+   [
+    15,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    18,
+    34,
+    22,
+    7
+   ],
+   [
+    7,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    26,
+    41,
+    17,
+    3,
+    0,
+    0,
+    3,
+    8,
+    7,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    7,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    5,
+    20
+   ]
+  ],
+  "claude_by_hour": [
+   1026,
+   208,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   122,
+   234,
+   0,
+   0,
+   509,
+   1251,
+   822,
+   449,
+   389,
+   194,
+   12,
+   576,
+   1300,
+   1205,
+   1354
+  ],
+  "peak_hour": 23,
+  "weekend_share": 0.276,
+  "night_share": 0.377,
+  "early_share": 0.0,
+  "day_starts_at_hour": 4,
+  "first_prompt": {
+   "time": "09:33",
+   "date": "Dec 9"
+  },
+  "last_prompt": {
+   "time": "01:52",
+   "date": "Nov 27"
+  },
+  "busiest_day": {
+   "date": "2026-11-14",
+   "label": "Nov 14",
+   "prompts": 42,
+   "tokens": 115064049,
+   "active_minutes": 211
+  },
+  "most_prompts_day": {
+   "date": "2026-11-14",
+   "label": "Nov 14",
+   "prompts": 42
+  },
+  "latest_night": {
+   "time": "01:52",
+   "date": "Nov 27",
+   "project": "tidepool"
+  },
+  "earliest_morning": null
+ },
+ "sessions": {
+  "avg_prompts": 10.3,
+  "avg_active_minutes": 59,
+  "longest": {
+   "title": "Work on kite",
+   "project": "kite",
+   "date": "Nov 18",
+   "prompts": 18,
+   "tokens": 43046548,
+   "active_minutes": 117,
+   "tool_calls": 218
+  },
+  "biggest": {
+   "title": "Work on kite",
+   "project": "kite",
+   "date": "Nov 18",
+   "prompts": 18,
+   "tokens": 43046548,
+   "active_minutes": 117,
+   "tool_calls": 218
+  },
+  "turns": 576,
+  "turn_median_seconds": 251,
+  "longest_run_minutes": 12,
+  "longest_run": {
+   "minutes": 12,
+   "date": "Nov 12",
+   "started_at": "16:39",
+   "project": "atlas",
+   "title": "Work on atlas"
+  },
+  "compactions": 23,
+  "biggest_context_tokens": 180000
+ },
+ "projects": {
+  "count": 6,
+  "list": [
+   {
+    "name": "lumen-api",
+    "prompts": 159,
+    "sessions": 16,
+    "tokens": 419928067,
+    "tool_calls": 2526,
+    "active_hours": 15.0,
+    "is_git": false
+   },
+   {
+    "name": "tidepool",
+    "prompts": 156,
+    "sessions": 15,
+    "tokens": 402538812,
+    "tool_calls": 2521,
+    "active_hours": 15.0,
+    "is_git": false
+   },
+   {
+    "name": "atlas",
+    "prompts": 111,
+    "sessions": 12,
+    "tokens": 284969510,
+    "tool_calls": 1756,
+    "active_hours": 9.6,
+    "is_git": false
+   },
+   {
+    "name": "paper-boat",
+    "prompts": 101,
+    "sessions": 9,
+    "tokens": 296899745,
+    "tool_calls": 1817,
+    "active_hours": 10.3,
+    "is_git": false
+   },
+   {
+    "name": "kite",
+    "prompts": 36,
+    "sessions": 3,
+    "tokens": 95330664,
+    "tool_calls": 560,
+    "active_hours": 3.6,
+    "is_git": false
+   },
+   {
+    "name": "night-market",
+    "prompts": 13,
+    "sessions": 1,
+    "tokens": 34721213,
+    "tool_calls": 214,
+    "active_hours": 1.1,
+    "is_git": false
+   }
+  ],
+  "top": "lumen-api",
+  "top_share": 0.276
+ },
+ "git": {
+  "available": false,
+  "repos": 0,
+  "commits": 0,
+  "claude_commits": 0,
+  "claude_share": 0,
+  "lines_added": 0,
+  "lines_removed": 0,
+  "projects_born": 0
+ },
+ "tools": {
+  "total": 9394,
+  "distinct": 10,
+  "per_prompt": 16.3,
+  "top": [
+   {
+    "name": "Read",
+    "count": 4584
+   },
+   {
+    "name": "Bash",
+    "count": 3025
+   },
+   {
+    "name": "Edit",
+    "count": 1080
+   },
+   {
+    "name": "Skill",
+    "count": 196
+   },
+   {
+    "name": "Agent",
+    "count": 181
+   },
+   {
+    "name": "mcp__playwright__navigate",
+    "count": 72
+   },
+   {
+    "name": "mcp__github__list_issues",
+    "count": 68
+   },
+   {
+    "name": "mcp__sentry__get_event",
+    "count": 66
+   },
+   {
+    "name": "mcp__linear__get_issue",
+    "count": 61
+   },
+   {
+    "name": "mcp__github__create_pull_request",
+    "count": 61
+   }
+  ],
+  "bash_top": [
+   {
+    "name": "git",
+    "count": 1189
+   },
+   {
+    "name": "npm",
+    "count": 751
+   },
+   {
+    "name": "ls",
+    "count": 368
+   },
+   {
+    "name": "pytest",
+    "count": 367
+   },
+   {
+    "name": "rg",
+    "count": 350
+   }
+  ],
+  "bash_total": 3025,
+  "file_types": [
+   {
+    "ext": ".ts",
+    "count": 430
+   },
+   {
+    "ext": ".py",
+    "count": 239
+   },
+   {
+    "ext": ".css",
+    "count": 220
+   },
+   {
+    "ext": ".md",
+    "count": 191
+   }
+  ],
+  "edits": 1080,
+  "files_created": 0,
+  "lines_written": 3240,
+  "lines_replaced": 1080
+ },
+ "skills": {
+  "invocations": 196,
+  "distinct": 5,
+  "top": [
+   {
+    "name": "docs",
+    "count": 46
+   },
+   {
+    "name": "tdd",
+    "count": 41
+   },
+   {
+    "name": "code-review",
+    "count": 41
+   },
+   {
+    "name": "release-notes",
+    "count": 35
+   },
+   {
+    "name": "frontend-design",
+    "count": 33
+   }
+  ],
+  "avg_per_session": 2.45,
+  "sessions_with_skill_share": 0.875
+ },
+ "mcp": {
+  "servers_connected": 12,
+  "servers_used": 4,
+  "servers_unused": [
+   "Gmail",
+   "Google Drive",
+   "figma",
+   "notion",
+   "postgres",
+   "slack",
+   "stripe",
+   "vercel"
+  ],
+  "calls": 328,
+  "top": [
+   {
+    "name": "github",
+    "count": 129
+   },
+   {
+    "name": "playwright",
+    "count": 72
+   },
+   {
+    "name": "sentry",
+    "count": 66
+   },
+   {
+    "name": "linear",
+    "count": 61
+   }
+  ],
+  "top_tools": [
+   {
+    "name": "playwright · navigate",
+    "count": 72
+   },
+   {
+    "name": "github · list_issues",
+    "count": 68
+   },
+   {
+    "name": "sentry · get_event",
+    "count": 66
+   },
+   {
+    "name": "linear · get_issue",
+    "count": 61
+   },
+   {
+    "name": "github · create_pull_request",
+    "count": 61
+   }
+  ],
+  "avg_per_session": 2.84,
+  "sessions_with_mcp_share": 0.982
+ },
+ "subagents": {
+  "spawned": 181,
+  "transcripts": 181,
+  "tokens": 278722399,
+  "token_share": 0.1817,
+  "types": [
+   {
+    "name": "Explore",
+    "count": 93
+   },
+   {
+    "name": "general-purpose",
+    "count": 88
+   }
+  ],
+  "distinct_types": 2,
+  "models": [
+   {
+    "name": "sonnet",
+    "count": 181
+   }
+  ],
+  "peak_parallel": 4,
+  "peak_parallel_when": {
+   "date": "Nov 22",
+   "time": "14:54"
+  },
+  "leverage": 1.2
+ },
+ "prompts": {
+  "count": 576,
+  "words_total": 2823,
+  "words_avg": 4.9,
+  "words_median": 5,
+  "please": 68,
+  "thanks": 30,
+  "polite_share": 0.17,
+  "question_share": 0.161,
+  "language": "en",
+  "one_word_prompts": 112,
+  "longest_words": 12,
+  "top_words": [
+   {
+    "word": "continue",
+    "count": 76
+   },
+   {
+    "word": "tests",
+    "count": 74
+   },
+   {
+    "word": "differently",
+    "count": 53
+   },
+   {
+    "word": "without",
+    "count": 45
+   },
+   {
+    "word": "cache",
+    "count": 45
+   },
+   {
+    "word": "looks",
+    "count": 44
+   },
+   {
+    "word": "good",
+    "count": 44
+   },
+   {
+    "word": "ship",
+    "count": 44
+   },
+   {
+    "word": "refactor",
+    "count": 41
+   },
+   {
+    "word": "smaller",
+    "count": 41
+   },
+   {
+    "word": "functions",
+    "count": 41
+   },
+   {
+    "word": "keep",
+    "count": 41
+   },
+   {
+    "word": "public",
+    "count": 41
+   },
+   {
+    "word": "interface",
+    "count": 41
+   },
+   {
+    "word": "edge",
+    "count": 40
+   },
+   {
+    "word": "cases",
+    "count": 40
+   },
+   {
+    "word": "meant",
+    "count": 39
+   },
+   {
+    "word": "build",
+    "count": 38
+   },
+   {
+    "word": "header",
+    "count": 38
+   },
+   {
+    "word": "sticky",
+    "count": 38
+   },
+   {
+    "word": "write",
+    "count": 32
+   },
+   {
+    "word": "short",
+    "count": 32
+   },
+   {
+    "word": "changelog",
+    "count": 32
+   },
+   {
+    "word": "entry",
+    "count": 32
+   },
+   {
+    "word": "nice",
+    "count": 30
+   }
+  ],
+  "top_repeated": [
+   {
+    "text": "continue",
+    "count": 76
+   },
+   {
+    "text": "looks good ship it",
+    "count": 44
+   },
+   {
+    "text": "ok",
+    "count": 36
+   },
+   {
+    "text": "run the tests",
+    "count": 34
+   },
+   {
+    "text": "nice thanks",
+    "count": 30
+   }
+  ],
+  "longest_excerpt": "refactor this into smaller functions and keep the public interface the same",
+  "shortest_text": "ok"
+ },
+ "claude": {
+  "absolutely_right": 0,
+  "right": 0,
+  "sorry": 0,
+  "unattended_share": 0.0,
+  "unattended_after_minutes": 15,
+  "quiet_hours": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   11,
+   12
+  ],
+  "messages_in_your_quiet_hours": 0
+ },
+ "friction": {
+  "interrupts": 0,
+  "tool_errors": 213,
+  "usage_limit_hits": 8,
+  "refusals": 0,
+  "api_errors": 0
+ },
+ "habits": {
+  "permission_modes": {
+   "default": 444
+  },
+  "effort": {
+   "high": 9651
+  },
+  "prompt_sources": {
+   "typed": 444,
+   "mid_turn": 132
+  },
+  "slash_commands": [],
+  "mid_turn_prompts": 132,
+  "mid_turn_share": 0.229,
+  "bang_commands": 0,
+  "images_pasted": 0
+ },
+ "archetype": {
+  "id": "night_owl",
+  "name": "The Night Owl",
+  "runner_up_id": "orchestrator",
+  "runner_up": "The Orchestrator",
+  "scores": {
+   "night_owl": 0.72,
+   "orchestrator": 0.56,
+   "juggler": 0.43,
+   "toolsmith": 0.41,
+   "delegator": 0.29,
+   "marathoner": 0.28,
+   "conversationalist": 0.12,
+   "early_bird": 0.0,
+   "shipper": 0.0
+  }
+ }
+}

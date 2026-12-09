@@ -1,0 +1,13 @@
+{
+  "name": "code-recap",
+  "description": "Your last 30 days with Claude Code as an animated story, a video for LinkedIn or X, and a share image. Built from the transcripts on your own machine: tokens, sessions, projects, commits, models, tools, skills, MCP servers and subagents. Nothing is uploaded. Unofficial.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Holger Koenemann",
+    "url": "https://github.com/holger1411"
+  },
+  "homepage": "https://github.com/holger1411/code-recap",
+  "repository": "https://github.com/holger1411/code-recap.git",
+  "license": "MIT",
+  "keywords": ["claude-code", "skill", "recap", "wrapped", "usage", "statistics", "tokens", "video"]
+}

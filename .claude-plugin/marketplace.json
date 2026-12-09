@@ -1,0 +1,20 @@
+{
+  "name": "code-recap",
+  "description": "Marketplace for the code-recap plugin.",
+  "owner": {
+    "name": "Holger Koenemann",
+    "url": "https://github.com/holger1411"
+  },
+  "plugins": [
+    {
+      "name": "code-recap",
+      "description": "Your last 30 days with Claude Code as an animated story, a video and a share image. Local only. Unofficial.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "Holger Koenemann",
+        "url": "https://github.com/holger1411"
+      }
+    }
+  ]
+}
