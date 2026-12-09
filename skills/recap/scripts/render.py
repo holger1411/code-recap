@@ -23,9 +23,14 @@ Example:
 import argparse
 import base64
 import collections
+try:
+    import fcntl
+except ImportError:      # Windows
+    fcntl = None
 import glob
 import json
 import math
+import select
 import os
 import shutil
 import socket
@@ -266,6 +271,9 @@ class WebSocket:
     def send_text(self, text):
         self._send_frame(0x1, text.encode("utf-8"))
 
+    def settimeout(self, seconds):
+        self.sock.settimeout(seconds)
+
     def recv_message(self):
         """Return the next complete text/binary message as bytes (handles
         fragmentation, ping/pong and close)."""
@@ -320,6 +328,61 @@ class WebSocket:
             pass
 
 
+class PipeTransport:
+    """DevTools over a private pair of pipes (--remote-debugging-pipe).
+
+    Nothing listens on a network port, so no other user or process on the
+    machine can connect to the browser. Messages are JSON, each ended by a
+    zero byte.
+    """
+
+    def __init__(self, write_fd, read_fd, timeout=120.0):
+        self.write_fd, self.read_fd = write_fd, read_fd
+        self.timeout = timeout
+        self.buffer = bytearray()
+        self.scanned = 0
+        self._closed = False
+
+    def settimeout(self, seconds):
+        self.timeout = seconds
+
+    def send_text(self, text):
+        data = memoryview(text.encode("utf-8") + b"\0")
+        while data:
+            try:
+                data = data[os.write(self.write_fd, data):]
+            except (BrokenPipeError, OSError) as e:
+                raise WebSocketClosed("browser closed the DevTools pipe (%s)" % e)
+
+    def recv_message(self):
+        deadline = time.monotonic() + self.timeout
+        while True:
+            end = self.buffer.find(b"\0", self.scanned)
+            if end >= 0:
+                message = bytes(self.buffer[:end])
+                del self.buffer[:end + 1]
+                self.scanned = 0
+                return message
+            self.scanned = len(self.buffer)
+            left = deadline - time.monotonic()
+            if left <= 0 or not select.select([self.read_fd], [], [], left)[0]:
+                raise socket.timeout("no answer from the browser")
+            chunk = os.read(self.read_fd, 1 << 20)
+            if not chunk:
+                raise WebSocketClosed("browser closed the DevTools pipe")
+            self.buffer += chunk
+
+    def close(self):
+        if self._closed:
+            return
+        self._closed = True
+        for fd in (self.write_fd, self.read_fd):
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+
+
 # --------------------------------------------------------------------------
 # Chrome DevTools Protocol session
 # --------------------------------------------------------------------------
@@ -328,12 +391,16 @@ class CDP:
     def __init__(self, ws):
         self.ws = ws
         self._id = 0
+        self.session = None     # set when talking to a page through the browser connection
         self.events = collections.deque(maxlen=2000)
 
     def call(self, method, params=None):
         self._id += 1
         my_id = self._id
-        self.ws.send_text(json.dumps({"id": my_id, "method": method, "params": params or {}}))
+        message = {"id": my_id, "method": method, "params": params or {}}
+        if self.session:
+            message["sessionId"] = self.session
+        self.ws.send_text(json.dumps(message))
         while True:
             msg = json.loads(self.ws.recv_message())
             if msg.get("id") == my_id:
@@ -352,13 +419,13 @@ class CDP:
                     return ev
             if time.monotonic() > deadline:
                 raise RenderError("Timed out waiting for browser event %s." % name)
-            self.ws.sock.settimeout(max(0.1, deadline - time.monotonic()))
+            self.ws.settimeout(max(0.1, deadline - time.monotonic()))
             try:
                 msg = json.loads(self.ws.recv_message())
             except socket.timeout:
                 continue
             finally:
-                self.ws.sock.settimeout(120.0)
+                self.ws.settimeout(120.0)
             if "method" in msg:
                 self.events.append(msg)
 
@@ -382,10 +449,16 @@ class CDP:
 class Browser:
     def __init__(self, chrome, width_css, height_css, scale):
         self.profile = tempfile.mkdtemp(prefix="recap-chrome-")
+        self.port = None
+        self.transport = None
+        # Private pipes wherever the system allows it. On Windows the browser is reached
+        # through a port on 127.0.0.1 instead, which other local users could connect to
+        # while a render is running.
+        use_pipe = os.name == "posix"
         args = [
             chrome,
             "--headless=new",
-            "--remote-debugging-port=0",
+            "--remote-debugging-pipe" if use_pipe else "--remote-debugging-port=0",
             "--user-data-dir=" + self.profile,
             "--hide-scrollbars",
             "--force-device-scale-factor=%s" % scale,
@@ -400,19 +473,83 @@ class Browser:
             "about:blank",
         ]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
-            args.insert(1, "--no-sandbox")  # Chrome refuses to run as root otherwise
+            # Chrome refuses to start as root with its sandbox on (the usual case in a
+            # container). The only page it loads here is the local recap file.
+            sys.stderr.write("note: running as root, so the browser starts without its sandbox.\n")
+            args.insert(1, "--no-sandbox")
+        to_close = []
         try:
-            self.proc = subprocess.Popen(
-                args, stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if use_pipe:
+                # The browser reads commands on its descriptor 3 and answers on 4.
+                to_browser_r, to_browser_w = os.pipe()
+                from_browser_r, from_browser_w = os.pipe()
+                # Move the child's ends out of the way so that neither is 3 or 4 already.
+                child_r = fcntl.fcntl(to_browser_r, fcntl.F_DUPFD, 10)
+                child_w = fcntl.fcntl(from_browser_w, fcntl.F_DUPFD, 10)
+                os.close(to_browser_r)
+                os.close(from_browser_w)
+                to_close = [child_r, child_w]
+                self.transport = PipeTransport(to_browser_w, from_browser_r)
+
+                def wire():             # runs in the child, just before the browser starts
+                    os.dup2(child_r, 3)
+                    os.dup2(child_w, 4)
+                    os.close(child_r)
+                    os.close(child_w)
+
+                # close_fds must stay off, or descriptors 3 and 4 would be closed again.
+                # Python opens its own files non-inheritable, so nothing else leaks.
+                self.proc = subprocess.Popen(
+                    args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL, preexec_fn=wire, close_fds=False)
+            else:
+                self.proc = subprocess.Popen(
+                    args, stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except OSError as e:
             self.cleanup()
             raise RenderError("Could not start the browser (%s): %s" % (chrome, e))
+        finally:
+            for fd in to_close:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+        if not use_pipe:
+            try:
+                self.port = self._read_port()
+            except BaseException:
+                self.cleanup()      # do not leave a browser and its profile behind
+                raise
+
+    def connect(self):
+        """A DevTools session on a page of this browser."""
+        if self.transport is None:
+            return CDP(WebSocket(self.page_ws_url()))
+        cdp = CDP(self.transport)
         try:
-            self.port = self._read_port()
-        except BaseException:
-            self.cleanup()      # do not leave a browser and its profile behind
-            raise
+            deadline = time.monotonic() + 30
+            target = None
+            while target is None:
+                if self.proc.poll() is not None:
+                    raise RenderError(
+                        "The browser exited immediately (exit code %s). Try another "
+                        "browser with --chrome, or close other instances of it."
+                        % self.proc.returncode)
+                pages = [t for t in cdp.call("Target.getTargets").get("targetInfos", [])
+                         if t.get("type") == "page"]
+                if pages:
+                    target = pages[0]["targetId"]
+                elif time.monotonic() > deadline:
+                    target = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+                else:
+                    time.sleep(0.05)
+            cdp.session = cdp.call("Target.attachToTarget",
+                                   {"targetId": target, "flatten": True})["sessionId"]
+        except WebSocketClosed:
+            raise RenderError("The browser closed before it could be used (exit code %s). Try "
+                              "another browser with --chrome." % self.proc.poll())
+        return cdp
 
     def _read_port(self, timeout=30.0):
         path = os.path.join(self.profile, "DevToolsActivePort")
@@ -454,6 +591,8 @@ class Browser:
         raise RenderError("Could not find a page target in the browser.")
 
     def cleanup(self):
+        if getattr(self, "transport", None) is not None:
+            self.transport.close()
         proc = getattr(self, "proc", None)
         if proc is not None and proc.poll() is None:
             proc.terminate()
@@ -574,7 +713,7 @@ def render(args):
     t_start = time.monotonic()
     try:
         browser = Browser(chrome, css_w, css_h, args.scale)
-        cdp = CDP(WebSocket(browser.page_ws_url()))
+        cdp = browser.connect()
         cdp.call("Page.enable")
         cdp.call("Runtime.enable")
         cdp.call("Emulation.setDeviceMetricsOverride", {

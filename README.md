@@ -68,15 +68,16 @@ reports are welcome.
 ## Privacy
 
 - **Nothing is uploaded.** The scripts make no network requests. The page embeds its
-  font and loads nothing from the internet.
+  font and loads nothing from the internet. On macOS and Linux the renderer talks to
+  the browser through private pipes, not a network port.
 - The collector reads the transcripts Claude Code already keeps in `~/.claude/projects`
   plus `~/.claude/history.jsonl`, and runs read-only `git log` in your project folders.
 - `stats.json` and `recap.html` contain project names, session titles and short prompt
   excerpts. Keep them to yourself. `/recap` writes outside of any repository for that
   reason.
 - The public cut is built from an allowlist: project names become "Project 1", and
-  skill names, MCP server names, session titles and prompt quotes are left out of the
-  page source entirely, not just hidden.
+  skill names, MCP server names, session titles, prompt quotes, private script names
+  and unrecognised model ids are left out of the page source entirely, not just hidden.
 - The public cut does not show when in the day you work: no hour-by-hour chart, only
   your earliest and your latest prompt. `build.py --hide-schedule` does the same for
   the private cut.

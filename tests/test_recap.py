@@ -317,6 +317,18 @@ class BuildPage(unittest.TestCase):
         code, log, private = self.build()
         self.assertIn(self.stats["projects"]["top"], json.dumps(self.payload(private)))
 
+    def test_public_cut_hides_unrecognised_model_ids(self):
+        stats = copy.deepcopy(self.stats)
+        secret = "arn:aws:bedrock:eu-west-1:123456789012:acme-internal-model"
+        stats["models"]["list"].insert(0, {"id": secret, "label": secret, "share": 0.5, "tokens": 1})
+        stats["models"]["top"] = secret
+        view = build.build_view(stats, True)
+        self.assertNotIn("acme", json.dumps(view))
+        self.assertEqual(view["models"]["rows"][-1], {"name": "Other models", "v": 0.5})
+        self.assertIn("acme", json.dumps(build.build_view(stats, False)))
+        text = build.render_text("Mostly {{models.top}}.", stats, True, "test")
+        self.assertEqual(text, "Mostly another model.")
+
     def test_public_cut_holds_no_hour_by_hour_data(self):
         view = build.build_view(self.stats, True)
         self.assertEqual(set(view["clock"]), {"simple", "first", "last"})

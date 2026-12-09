@@ -49,6 +49,24 @@ SCHEDULE_PATHS = (
     "activity.day_starts_at_hour", "claude.quiet_hours", "claude.messages_in_your_quiet_hours",
 )
 
+# Model names the collector recognised. Any other id (a private deployment, a gateway
+# alias, an ARN) could name an employer or an account, so the public cut hides it.
+RE_KNOWN_MODEL = re.compile(r"^(Fable|Mythos|Opus|Sonnet|Haiku)( \d+(\.\d+)?)?$")
+
+
+def public_model_rows(models):
+    rows, other = [], 0.0
+    for m in models:
+        if RE_KNOWN_MODEL.match(str(m.get("label", ""))):
+            rows.append({"name": m["label"], "v": m["share"]})
+        else:
+            other += m.get("share") or 0
+    rows = rows[:5]
+    if other > 0:
+        rows = rows[:4] + [{"name": "Other models", "v": round(other, 4)}]
+    return rows
+
+
 # Shell commands that say nothing about the user's own projects. In the public
 # cut, any other command name (a private script, an internal CLI) is left out.
 COMMON_SHELL = frozenset("""
@@ -172,6 +190,9 @@ def render_text(template, stats, public, where):
             raise CopyError("%s uses {{%s}}, which shows your daily schedule and is left out of the "
                             "public cut. Add a '<field>_public' variant." % (where, path))
         value = lookup(stats, path)
+        if (public and path.startswith("models.") and isinstance(value, str)
+                and not RE_KNOWN_MODEL.match(value)):
+            value = "another model"
         if name:
             if name not in FORMATTERS:
                 raise CopyError("%s: unknown format '%s' (use one of: %s)"
@@ -418,7 +439,8 @@ def build_view(s, public, hide_schedule=False):
             "added": s["git"]["lines_added"], "removed": s["git"]["lines_removed"],
             "repos": s["git"]["repos"],
         },
-        "models": {"rows": [{"name": m["label"], "v": m["share"]} for m in s["models"]["list"][:5]]},
+        "models": {"rows": public_model_rows(s["models"]["list"]) if hidden else
+                   [{"name": m["label"], "v": m["share"]} for m in s["models"]["list"][:5]]},
         "tools": {
             "total": s["tools"]["total"],
             # Built-in tool names are the same for everyone; MCP tool names carry server names.
