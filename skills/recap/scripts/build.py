@@ -51,7 +51,9 @@ SCHEDULE_PATHS = (
 
 # Model names the collector recognised. Any other id (a private deployment, a gateway
 # alias, an ARN) could name an employer or an account, so the public cut hides it.
-RE_KNOWN_MODEL = re.compile(r"^(Fable|Mythos|Opus|Sonnet|Haiku)( \d+(\.\d+)?)?$")
+RE_KNOWN_MODEL = re.compile(r"^(Fable|Mythos|Opus|Sonnet|Haiku)( \d+(\.\d+)?)?$", re.I)
+# Every place in stats.json that holds a model name.
+MODEL_PATHS = ("models.", "subagents.models.")
 
 
 def public_model_rows(models):
@@ -190,7 +192,7 @@ def render_text(template, stats, public, where):
             raise CopyError("%s uses {{%s}}, which shows your daily schedule and is left out of the "
                             "public cut. Add a '<field>_public' variant." % (where, path))
         value = lookup(stats, path)
-        if (public and path.startswith("models.") and isinstance(value, str)
+        if (public and path.startswith(MODEL_PATHS) and isinstance(value, str)
                 and not RE_KNOWN_MODEL.match(value)):
             value = "another model"
         if name:

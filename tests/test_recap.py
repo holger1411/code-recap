@@ -328,6 +328,9 @@ class BuildPage(unittest.TestCase):
         self.assertIn("acme", json.dumps(build.build_view(stats, False)))
         text = build.render_text("Mostly {{models.top}}.", stats, True, "test")
         self.assertEqual(text, "Mostly another model.")
+        stats["subagents"]["models"] = [{"name": "acme-gateway/large", "count": 3}, {"name": "sonnet", "count": 2}]
+        text = build.render_text("{{subagents.models.0.name}}, {{subagents.models.1.name}}", stats, True, "test")
+        self.assertEqual(text, "another model, sonnet")
 
     def test_public_cut_holds_no_hour_by_hour_data(self):
         view = build.build_view(self.stats, True)
